@@ -1,0 +1,12 @@
+[language-server.clangd]
+command = "clangd"
+
+[[language]]
+name = "c"
+scope = "source.c"
+file-types = ["c", "h"]
+comment-token = "//"
+language-servers = ["clangd"]
+indent = { tab-width = 4, unit = "    " }
+auto-format = true
+formatter = { command = "clang-format", args = ["--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, IndentCaseLabels: true}"] }
