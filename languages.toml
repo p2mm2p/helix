@@ -10,3 +10,21 @@ language-servers = ["clangd"]
 indent = { tab-width = 4, unit = "    " }
 auto-format = true
 formatter = { command = "clang-format", args = ["--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, IndentCaseLabels: true}"] }
+
+[language-server.wowlua-ls]
+command = "wowlua_ls"
+
+[[language]]
+name = "lua"
+scope = "source.lua"
+file-types = ["lua"]
+language-servers = ["wowlua-ls"]
+
+[[language]]
+name = "toc"
+scope = "source.toc"
+# wowlua-ls requires the `languageId: "toc"` setting to enable its TOC parsing logic,
+# rather than its Lua logic.
+language-id = "toc"
+file-types = ["toc"]
+language-servers = ["wowlua-ls"]
